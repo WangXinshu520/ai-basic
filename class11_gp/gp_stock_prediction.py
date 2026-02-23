@@ -18,9 +18,29 @@ from sklearn.gaussian_process.kernels import RBF, ConstantKernel, WhiteKernel
 import warnings
 warnings.filterwarnings('ignore')
 
-# 设置中文字体
-plt.rcParams['font.sans-serif'] = ['SimHei', 'DejaVu Sans', 'Noto Sans CJK SC']
+# 设置中文字体（根据系统可用字体）
+plt.rcParams['font.sans-serif'] = ['Noto Sans CJK SC', 'Noto Sans CJK CN', 'Droid Sans Fallback', 'WenQuanYi Micro Hei', 'DejaVu Sans']
 plt.rcParams['axes.unicode_minus'] = False
+
+# 验证字体是否可用
+import matplotlib.font_manager as fm
+def get_chinese_font():
+    """获取可用的中文字体"""
+    chinese_fonts = ['Noto Sans CJK SC', 'Noto Sans CJK CN', 'Droid Sans Fallback',
+                     'WenQuanYi Micro Hei', 'AR PL UKai CN', 'AR PL UMing CN']
+    available_fonts = [f.name for f in fm.fontManager.ttflist]
+
+    for font in chinese_fonts:
+        if font in available_fonts:
+            return font
+    return None
+
+chinese_font = get_chinese_font()
+if chinese_font:
+    plt.rcParams['font.sans-serif'] = [chinese_font] + plt.rcParams['font.sans-serif']
+    print(f"使用中文字体: {chinese_font}")
+else:
+    print("警告: 未找到中文字体，图表中文可能显示为方框")
 
 
 def generate_simulated_stock_data(n_days=200, seed=42):
